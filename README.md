@@ -41,32 +41,46 @@ Clean, reusable software development skills for AI coding agents (Hermes Agent, 
 |---|---|
 | `skill-library-maintenance` | Audit, update, and curate skill libraries |
 
+## Attribution
+
+5 skills are adapted forks of [obra/superpowers](https://github.com/obra/superpowers) (MIT-licensed), extended with additional references, pitfalls, and recipes:
+
+| Skill | Origin | clean-dev additions |
+|---|---|---|
+| `writing-plans` | superpowers `writing-plans` | Extended with bite-sized task structure, code examples, DRY/YAGNI/TDD principles |
+| `subagent-driven-development` | superpowers `subagent-driven-development` | Added 2-stage review gates (spec compliance + code quality), gates taxonomy reference |
+| `test-driven-development` | superpowers `test-driven-development` | Added provider-filter regression patterns, Next.js/Prisma/Playwright e2e reference |
+| `systematic-debugging` | superpowers `systematic-debugging` | Added static dashboard state regeneration pattern |
+| `requesting-code-review` | superpowers `requesting-code-review` | Added security scan pipeline, final QA pattern reference |
+
+The remaining 10 skills are original clean-dev work.
+
 ## How clean-dev complements Superpowers
 
-[Superpowers](https://github.com/obra/superpowers) provides the "how to be" for AI agents — task isolation, verification discipline, parallel dispatch. clean-dev provides the "what to do" — the actual development methodologies.
+Superpowers provides the **operating system for AI agents** — task isolation, parallel dispatch, verification discipline. clean-dev provides **specialized development methodologies** — how to plan, build, test, debug, and review code.
 
 ### Superpowers gaps that clean-dev fills
 
-| Superpower skill | Gap | clean-dev fills it with |
+| Superpower skill | What it does | clean-dev extends it with |
 |---|---|---|
-| `brainstorming` | Designs features but doesn't provide the methodology to build them | `spec-driven-workflow` — full spec→plan→build pipeline. `writing-plans` — translates designs into actionable task lists |
-| `executing-plans` | Executes plans but needs good plans to execute | `writing-plans` — creates the bite-sized plans it runs. `subagent-driven-development` — adds 2-stage review for higher quality |
-| `dispatching-parallel-agents` | Dispatches agents but doesn't define what each should do | `subagent-driven-development` — structures agent work with gates. `agent-ide-orchestration` — manages external agent IDEs |
-| `finishing-a-development-branch` | Wraps up branches but doesn't cover what to check | `requesting-code-review` — security scan + quality gates. `systematic-debugging` — catches remaining issues before merge |
-| `using-git-worktrees` | Isolates work but doesn't guide the work itself | `test-driven-development` + `spike` — what to do inside the worktree |
-| `verification-before-completion` | Demands verification but doesn't define what to verify | `test-driven-development` — the test suite to run. `requesting-code-review` — pre-commit checks to enforce |
+| `brainstorming` | Designs features, asks clarifying questions, bridges to `writing-plans` | `spec-driven-workflow` — full spec→plan→build pipeline with architecture, data flow, and component decomposition. `spike` — throwaway validation before committing to a design |
+| `executing-plans` | Reviews and executes bite-sized plans task-by-task | `subagent-driven-development` — 2-stage review (spec compliance then code quality) for higher assurance per task |
+| `dispatching-parallel-agents` | Dispatches agents to independent problem domains in parallel | `agent-ide-orchestration` — manages external agent IDEs (Claude Code, Codex, agy) with tmux sessions, worktrees, and cron continuation |
+| `finishing-a-development-branch` | Verifies tests pass, presents merge/PR/cleanup options | `requesting-code-review` — adds automated security scanning and quality gates before the branch-finish decision |
+| `using-git-worktrees` | Creates isolated worktrees for parallel work | `test-driven-development` + `spike` — what to do inside the worktree once it's set up |
+| `verification-before-completion` | Enforces "evidence before claims" discipline for any completion assertion | `test-driven-development` — the test suite to run. `systematic-debugging` — 4-phase methodology when verification fails |
 
 ### clean-dev gaps that Superpowers fills
 
-| clean-dev skill | Gap | Superpowers fills it with |
+| clean-dev skill | What it does | Superpowers extends it with |
 |---|---|---|
-| `writing-plans` | Creates plans but doesn't execute them | `executing-plans` + `dispatching-parallel-agents` — run the plans |
-| `spec-driven-workflow` | Full methodology but needs isolation | `using-git-worktrees` — isolated workspaces per phase |
-| `subagent-driven-development` | Structures agents but doesn't dispatch them | `dispatching-parallel-agents` — parallel dispatch pattern |
-| `test-driven-development` | TDD cycle but no verification discipline | `verification-before-completion` — evidence before claims |
-| `systematic-debugging` | Debugs but doesn't brainstorm approach | `brainstorming` — structured ideation before diving in |
-| `requesting-code-review` | Reviews code but no branch workflow | `finishing-a-development-branch` — PR/push workflow |
-| `agent-ide-orchestration` | Orchestrates IDEs but no work isolation | `using-git-worktrees` — keeps agent work isolated |
+| `writing-plans` | Creates bite-sized implementation plans with exact paths and code | `executing-plans` — executes them. `dispatching-parallel-agents` — runs independent tasks concurrently |
+| `spec-driven-workflow` | Full spec→plan→build methodology | `using-git-worktrees` — isolated workspaces per phase. `brainstorming` — front-loaded design exploration |
+| `subagent-driven-development` | Structures subagent work with review gates | `dispatching-parallel-agents` — parallel dispatch when tasks are independent |
+| `test-driven-development` | RED-GREEN-REFACTOR cycle | `verification-before-completion` — iron law of evidence before claims |
+| `systematic-debugging` | 4-phase root cause analysis | `brainstorming` — structured ideation when the root cause isn't obvious |
+| `requesting-code-review` | Pre-commit security scan + quality gates | `finishing-a-development-branch` — structured merge/PR/cleanup workflow after review passes |
+| `agent-ide-orchestration` | Orchestrates external agent IDEs | `using-git-worktrees` — keeps each agent's work isolated from others |
 
 ## Install
 
