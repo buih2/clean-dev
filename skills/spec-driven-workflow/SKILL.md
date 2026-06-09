@@ -2,6 +2,7 @@
 name: spec-driven-workflow
 description: Master methodology for building production apps with AI agents. Combines the six-file context system (project foundation) with Superpowers execution discipline (TDD, subagents, systematic debugging). Use when starting any new project, planning a feature, or when the user asks about AI-driven development workflows.
 version: 2.1.0
+author: Adapted from JS Mastery spec-driven methodology + Superpowers execution discipline
 tags: [spec-driven, ai-development, architecture, context-files, unit-planning, build-workflow, superpowers, orchestrator]
 related_skills: [context-files-bootstrap, agentic-coding-patterns, test-driven-development, subagent-driven-development, systematic-debugging, writing-plans]
 ---

@@ -10,7 +10,7 @@ Clean, reusable software development skills for AI coding agents — works with 
 
 | Skill | What it does |
 |---|---|
-| `spec-driven-workflow` | Build production apps with AI using spec→plan→build methodology |
+| `spec-driven-workflow` | Build production apps with AI using spec→plan→build methodology *(adapted from JS Mastery)* |
 | `plan` | Plan-first discipline: stop, design, get approval before coding |
 | `spike` | Throwaway experiments to validate ideas before building |
 
