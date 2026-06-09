@@ -2,16 +2,15 @@
 name: spec-driven-workflow
 description: Master methodology for building production apps with AI agents. Combines the six-file context system (project foundation) with Superpowers execution discipline (TDD, subagents, systematic debugging). Use when starting any new project, planning a feature, or when the user asks about AI-driven development workflows.
 version: 2.1.0
-author: Adapted from JS Mastery spec-driven methodology + Superpowers execution discipline
 tags: [spec-driven, ai-development, architecture, context-files, unit-planning, build-workflow, superpowers, orchestrator]
-related_skills: [context-files-bootstrap, agentic-coding-patterns, test-driven-development, subagent-driven-development, systematic-debugging, writing-plans]
+related_skills: [six-file-context-system, agentic-coding-patterns, agent-ide-orchestration, test-driven-development, subagent-driven-development, systematic-debugging, writing-plans]
 ---
 
 # Spec-Driven Agentic Development (with Superpowers)
 
 Complete methodology for building production-ready applications with AI coding agents. Merges two complementary systems:
 
-- **Foundation Layer (this skill + context-files-bootstrap):** Six context files, spec files, unit decomposition, UI coherence, prompt patterns, deployment. Answers "what are we building and what are the rules?"
+- **Foundation Layer (this skill + six-file-context-system):** Six context files, spec files, unit decomposition, UI coherence, prompt patterns, deployment. Answers "what are we building and what are the rules?"
 - **Discipline Layer (Superpowers skills):** TDD enforcement, subagent-driven development with two-stage review, systematic debugging, git worktree isolation. Answers "how do we build it with rigor?"
 
 **Core principle:** You are the architect. The AI is the implementation engine. The thinking stays with you — the AI executes at speed. Context files give the agent the map. Superpowers gives it the method.
@@ -26,7 +25,7 @@ Load this skill when:
 - Debugging why an AI-built project is falling apart (context drift)
 
 **Also load these companion skills at the right moments:**
-- `context-files-bootstrap` — when setting up project foundation files
+- `six-file-context-system` — when setting up project foundation files
 - `agentic-coding-patterns` — when actively building (prompt patterns, deployment, anti-patterns)
 - `test-driven-development` — during implementation (RED-GREEN-REFACTOR)
 - `subagent-driven-development` — when executing plans with delegate_task
@@ -36,7 +35,7 @@ Load this skill when:
 ## The Unified Workflow
 
 ```
-FOUNDATION LAYER (this skill + context-files-bootstrap)
+FOUNDATION LAYER (this skill + six-file-context-system)
   1. Architectural Conversation → planning AI, Socratic refinement
   2. Six Context Files → project-overview, architecture, code-standards,
      ai-workflow-rules, ui-context, progress-tracker
@@ -89,7 +88,7 @@ Files: `project-overview.md`, `architecture.md`, `code-standards.md`, `ai-workfl
 
 Plus an entry point file (`CLAUDE.md` / `AGENTS.md` / `.cursorrules`) that tells the agent to read these files before doing anything.
 
-**Load `context-files-bootstrap` skill for full templates and AI generation prompts for each file.**
+**Load `six-file-context-system` skill for full templates and AI generation prompts for each file.**
 
 ### 3. Decompose Into Units
 
@@ -191,37 +190,15 @@ Load `test-driven-development`. Every task follows RED-GREEN-REFACTOR:
 **Step D — Apply session patterns from `agentic-coding-patterns`:**
 - After UI work → run imprint (capture component patterns, check consistency)
 - At session end → run remember (compress decisions, update progress-tracker.md)
-- Use the six prompt patterns (unit implementation, focused correction, close-out, analysis-before-fixing, drift correction, spec-driven)
-
-**Standard implementation prompt (when not using subagents):**
-```
-Read context/specs/NN-feature-name.md.
-Update context/progress-tracker.md to mark this as in progress.
-Implement it exactly as specified.
-Do not go beyond the scope of this unit.
-```
+- Use the six prompt patterns from `agentic-coding-patterns` (Patterns 1-6: unit implementation, focused correction, close-out, analysis-before-fixing, drift correction, spec-driven)
 
 ### 6. When Things Break
 
-**Load `systematic-debugging`** — 4-phase root cause process: understand the bug before touching code. Never guess at fixes.
-
-**Also use the analysis-before-fixing pattern:**
-```
-When I [action], I get this error: [paste full error].
-Analyze it by following best practices from [relevant docs].
-Provide your reasoning and what you think is wrong.
-Do NOT fix yet — let me review your analysis first.
-```
-
-This prevents context pollution and lets you vet the approach.
+**Load `systematic-debugging`** — 4-phase root cause process: understand the bug before touching code. Never guess at fixes. Also apply the analysis-before-fixing pattern from `agentic-coding-patterns` (Pattern 4).
 
 ### 7. Deployment
 
-From `agentic-coding-patterns`:
-- Switch all services from dev to production keys
-- Add `"postinstall": "prisma generate"` to package.json (if using Prisma)
-- Expect first deploy to fail — iterate: inspect → fix one thing → push → repeat
-- Common culprits: package-lock.json drift, missing Prisma generate, env var mismatch
+See `agentic-coding-patterns` deployment checklist — covers production key rotation, `postinstall` scripts for Prisma, first-deploy failure patterns, and iteration strategy.
 
 ---
 
@@ -255,7 +232,7 @@ During a build, load skills in this order depending on the phase:
 
 | Phase | Skills to Load |
 |-------|---------------|
-| Starting a new project | `spec-driven-workflow` + `context-files-bootstrap` |
+| Starting a new project | `spec-driven-workflow` + `six-file-context-system` |
 | Planning a feature | `spec-driven-workflow` + `writing-plans` |
 | Implementing a feature | `test-driven-development` + `subagent-driven-development` + `agentic-coding-patterns` |
 | Something broke | `systematic-debugging` + `agentic-coding-patterns` |
@@ -283,6 +260,8 @@ You NEVER write code. Your entire job is:
 5. **Track** — update progress-tracker.md after each completed unit
 
 The sub-agents handle all implementation. They read the context files you created and execute the spec you gave them.
+
+> **For concrete execution details** — tmux session management, permission-prompt handling, model selection, agent-IDE commands — load `agent-ide-orchestration`. This skill defines the *what* and *why*; that skill defines the *how* with exact terminal commands.
 
 ### Orchestrator Workflow
 
@@ -380,7 +359,7 @@ If any check fails → send a focused corrective prompt. Never fix it yourself �
 
 | Phase | Skills to Load |
 |-------|---------------|
-| Starting / Planning | `spec-driven-workflow` + `context-files-bootstrap` |
+| Starting / Planning | `spec-driven-workflow` + `six-file-context-system` |
 | Dispatching units | `agentic-coding-patterns` (Pattern 7: Subagent Dispatch) |
 | Reviewing output | `agentic-coding-patterns` (Pattern 4: Analysis Before Fixing) |
 | Debugging failures | `systematic-debugging` + `agentic-coding-patterns` |

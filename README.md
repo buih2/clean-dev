@@ -4,7 +4,7 @@ Clean, reusable software development skills for AI coding agents — works with 
 
 ## What's inside
 
-**10 skills** — all original, no forks:
+**9 skills** — all original, no forks:
 
 ### Planning & Design
 
@@ -21,7 +21,6 @@ Clean, reusable software development skills for AI coding agents — works with 
 | `agent-ide-orchestration` | Orchestrate external agent IDEs (Claude Code, Codex, agy) with tmux, worktrees, and cron |
 | `agentic-coding-patterns` | Practical prompt patterns for getting quality code from agents |
 | `six-file-context-system` | Context system for app development (project overview, architecture, standards, progress tracking) |
-| `context-files-bootstrap` | Bootstrap the six-file context system for new projects |
 
 ### Quality & Debugging
 
@@ -94,7 +93,6 @@ clean-dev fills the gaps superpowers doesn't cover:
 | `dispatching-parallel-agents` — parallel agent dispatch | `agent-ide-orchestration` — manages external agent IDEs with tmux, worktrees, cron continuation |
 | (no equivalent) | `agentic-coding-patterns` — prompt craft for quality agent output |
 | (no equivalent) | `six-file-context-system` — structured project context that any agent can load |
-| (no equivalent) | `context-files-bootstrap` — one-shot project context setup |
 | (no equivalent) | `python-debugpy` — Python debugging with pdb, debugpy, remote-pdb |
 | (no equivalent) | `node-inspect-debugger` — Node.js debugging with --inspect and CDP |
 | (no equivalent) | `skill-library-maintenance` — keep your skill library healthy |

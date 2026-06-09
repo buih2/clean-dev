@@ -306,6 +306,7 @@ See `references/scheduled-agent-continuation.md` for the full handoff pattern.
 This skill includes reusable support files:
 
 - `references/ai-builders-playbook-summary.md` — condensed notes from the uploaded playbook and DOCX.
+- `references/ai-generation-prompts.md` — detailed AI generation prompts for each of the six context files, with template structures (absorbed from `context-files-bootstrap`).
 - `references/scheduled-agent-continuation.md` — handoff pattern for resuming/supervising coding agents after token resets or future windows while preserving six-file context.
 - `templates/AGENTS.md` — generic root entry point.
 - `templates/CLAUDE.md` — Claude Code root entry point.

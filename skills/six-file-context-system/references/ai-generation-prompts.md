@@ -1,63 +1,12 @@
----
-name: context-files-bootstrap
-description: Bootstrap the six-file context system for any new project. Contains blank templates, AI generation prompts, and the CLAUDE.md/AGENTS.md entry point pattern. Use when starting a new project, initializing a codebase for AI-driven development, or when the user wants to set up context files.
-version: 1.0.0
-tags: [context-files, project-setup, architecture, ai-development, templates]
-related_skills: [spec-driven-workflow, agentic-coding-patterns]
----
+# AI Generation Prompts for the Six Context Files
 
-# Six-File Context System
+*Migrated from the `context-files-bootstrap` skill (absorbed into `six-file-context-system`).*
 
-Bootstraps any project for AI-driven development. Six files that give an AI coding agent complete knowledge of your project before it writes a single line of code. Without them, the agent guesses. With them, it executes.
-
-## The Six Files
-
-```
-context/
-├── project-overview.md    — product definition, goals, features, scope
-├── architecture.md        — system structure, boundaries, storage, invariants
-├── code-standards.md      — TypeScript, framework, API route, file organization rules
-├── ai-workflow-rules.md   — agent behavior rules, scoping, handling ambiguity
-├── ui-context.md          — theme, colors, typography, component conventions
-└── progress-tracker.md    — current phase, completed work, decisions, session notes
-```
-
-Plus an entry point file at project root (`CLAUDE.md` or `AGENTS.md` or `.cursorrules`) that instructs the agent to read these files in order.
+Use a **planning AI** (not the coding agent) with these prompts. Feed it the output from the architectural conversation (see `spec-driven-workflow`). Review and refine each file.
 
 ---
 
-## Step-by-Step Bootstrap Process
-
-### Step 1: Create the entry point file
-
-Create `CLAUDE.md` (or `AGENTS.md` for Copilot/Codex, or `.cursorrules` for Cursor) at project root:
-
-```markdown
-## Application Building Context
-
-Read the following files in order before implementing
-or making any architectural decision:
-
-1. `context/project-overview.md` — product definition, goals, features, and scope
-2. `context/architecture.md` — system structure, boundaries, storage model, and invariants
-3. `context/ui-context.md` — theme, colors, typography, and component conventions
-4. `context/code-standards.md` — implementation rules and conventions
-5. `context/ai-workflow-rules.md` — development workflow, scoping rules, and delivery approach
-6. `context/progress-tracker.md` — current phase, completed work, open questions, and next steps
-
-Update `context/progress-tracker.md` after each meaningful implementation change.
-
-If implementation changes the architecture, scope, or standards documented
-in the context files, update the relevant file before continuing.
-```
-
-### Step 2: Generate each file via planning AI
-
-Use a **planning AI** (not the coding agent) with the prompts below. Feed it the output from the architectural conversation (see `spec-driven-workflow` skill). Review and refine each file.
-
----
-
-### File 1: project-overview.md
+## File 1: project-overview.md
 
 **What it does:** Defines what you're building and why. Goals, core user flow, features, scope boundaries, success criteria.
 
@@ -117,7 +66,7 @@ Avoid vague language.
 
 ---
 
-### File 2: architecture.md
+## File 2: architecture.md
 
 **What it does:** Full tech stack, system boundaries, storage model, auth model, and invariants the codebase must never violate.
 
@@ -175,7 +124,7 @@ Be specific.
 
 ---
 
-### File 3: code-standards.md
+## File 3: code-standards.md
 
 **What it does:** TypeScript conventions, framework patterns, API route structure, file organization, styling rules.
 
@@ -232,7 +181,7 @@ Write as imperative rules, not suggestions. Use this stack:
 
 ---
 
-### File 4: ai-workflow-rules.md
+## File 4: ai-workflow-rules.md
 
 **What it does:** Defines how the agent should behave while building — scoping rules, when to split work, handling missing requirements, and verification.
 
@@ -297,7 +246,7 @@ system architecture, storage model, code conventions, feature scope.
 
 ---
 
-### File 5: ui-context.md
+## File 5: ui-context.md
 
 **What it does:** Visual language — color tokens, typography, border radius scale, component library conventions, layout patterns, icon usage.
 
@@ -359,7 +308,7 @@ Give me output as a Markdown table I can paste into ui-context.md.
 
 ---
 
-### File 6: progress-tracker.md
+## File 6: progress-tracker.md
 
 **What it does:** Tracks current phase, what's complete, what's in progress, what's next, open questions, architecture decisions, and session notes.
 
@@ -402,7 +351,7 @@ Update this file after every meaningful implementation change.
 
 ## Quick Bootstrap (copy-paste into project)
 
-When initializing a new project for the user:
+When initializing a new project:
 
 1. Create `context/` folder with all 6 blank templates
 2. Create `CLAUDE.md` entry point at project root
