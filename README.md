@@ -29,18 +29,23 @@ Clean, reusable software development skills for AI coding agents (Hermes Agent, 
 
 ## Install
 
-Clone into your Hermes Agent skills directory:
+One-liner:
 
 ```bash
-git clone https://github.com/buih2/clean-dev.git /tmp/clean-dev
-cp -r /tmp/clean-dev/skills/* ~/.hermes/skills/software-development/
+git clone https://github.com/buih2/clean-dev.git /tmp/clean-dev && \
+  mkdir -p ~/.hermes/skills/software-development && \
+  cp -r /tmp/clean-dev/skills/* ~/.hermes/skills/software-development/ && \
+  rm -rf /tmp/clean-dev
 ```
 
-Or symlink for live updates:
+Or keep the repo around and symlink for live updates:
 
 ```bash
 git clone https://github.com/buih2/clean-dev.git ~/clean-dev
-ln -s ~/clean-dev/skills/* ~/.hermes/skills/software-development/
+mkdir -p ~/.hermes/skills/software-development
+for skill in ~/clean-dev/skills/*/; do
+  ln -s "$(realpath "$skill")" ~/.hermes/skills/software-development/
+done
 ```
 
 Restart Hermes Agent to pick up new skills.
